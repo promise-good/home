@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 可变方法(会改变原数组)
+        // 1.push 向后追加
+        const fruits = ['apple', 'banana', 'cherry', 'date'];
+        fruits.push('cherry')
+        console.log(fruits); // 输出: ['apple', 'banana', 'cherry']
+        console.log(fruits.length); // 输出: 3
+
+        // 2.pop 移除数组后面的最后一个元素
+        fruits.pop()
+        const lastFruit = fruits.pop();
+        console.log(lastFruit); // 输出: cherry
+        console.log(fruits);    // 输出: ['apple', 'banana']
+
+        // 3.shift 移除数组最前面一位
+        const firstFruit = fruits.shift();
+        console.log(firstFruit); // 输出: apple
+        console.log(fruits);     // 输出: ['banana', 'cherry']
+
+        // 4.unshift 向数组最前面追加一位 或者多位
+        fruits.unshift('apple');
+        console.log(fruits); // 输出: ['apple', 'banana', 'cherry']
+
+        // 5. spilce 添加或者删除数组中的元素
+        // 删除
+        const removedFruits = fruits.splice(1, 2);//删除索引1后面所有的
+        // 插入
+        fruits.splice(1, 0, 'banana', 'cherry');
+
+        // 6.sort 排序
+        const numbers = [3, 1, 4, 1, 5];
+        numbers.sort();
+        console.log(numbers); // 输出: [1, 1, 3, 4, 5]
+        fruits.sort((a, b) => a.localeCompare(b));
+        console.log(fruits); // 输出: ['apple', 'banana', 'cherry']
+
+        // 7.reverse 翻转数组
+        fruits.reverse();
+        console.log(fruits); // 输出: ['cherry', 'banana', 'apple']
+
+        // 不可变方法（不会改变原数组）
+
+        // 8.concat 不会改变原数组 返回一个新的数组
+        const array1 = [1, 2, 3];
+        const array2 = [4, 5, 6];
+        const combinedArray = array1.concat(array2);
+        console.log(combinedArray); // 输出: [1, 2, 3, 4, 5, 6]
+        console.log(array1);        // 输出: [1, 2, 3] (未改变)
+        console.log(array2);        // 输出: [4, 5, 6] (未改变)
+
+        // 9.slice 提取数组的一部分
+        const slicedFruits = fruits.slice(1, 3);
+        console.log(slicedFruits); // 输出: ['banana', 'cherry']
+        console.log(fruits);       // 输出: ['apple', 'banana', 'cherry', 'date'] (未改变)
+
+        // 10. indexOf 查找数组是否包含某一值 找不到返回-1 找到返回索引
+        const index = fruits.indexOf('cherry');
+        console.log(index); // 输出: 2
+        const notFoundIndex = fruits.indexOf('grape');
+        console.log(notFoundIndex); // 输出: -1
+
+        // 11.lastindexOf 从后往前找 
+        const lastIndex = fruits.lastIndexOf('banana');
+        console.log(lastIndex); // 输出: 3
+        const lastnotFoundIndex = fruits.lastIndexOf('grape');
+        console.log(notFoundIndex); // 输出: -1
+
+        // 12. includes 检查数组是否包含某一元素
+        console.log(fruits.includes('banana')); // 输出: true
+        console.log(fruits.includes('grape'));  // 输出: false
+
+        // 13. find 查找数组中满足条件的第一个元素 找不到返回undefined
+        const findnumbers = [1, 2, 3, 4, 5];
+        const foundNumber = findnumbers.find(num => num > 3);
+        console.log(foundNumber); // 输出: 4
+        const notFoundNumber = findnumbers.find(num => num > 5);
+        console.log(notFoundNumber); // 输出: undefined
+
+        // 14. findIndex 查找数组中满足条件的第一个索引
+        const findindex = numbers.findIndex(num => num > 3);
+        console.log(findindex); // 输出: 3
+        const findnotFoundIndex = numbers.findIndex(num => num > 5);
+        console.log(findnotFoundIndex); // 输出: -1
+
+        // 15. forEach 循环数组
+        fruits.forEach(fruit => console.log(fruit));
+        // 输出:
+        // apple
+        // banana
+        // cherry
+
+        // 16.map 创建一个新的数组 其结果是对原数组中的每个元素调用提供的函数后的返回值
+        const doubledNumbers = numbers.map(num => num * 2);
+        console.log(doubledNumbers); // 输出: [2, 4, 6]
+        console.log(numbers);        // 输出: [1, 2, 3] (未改变)
+
+        // 17.filter 创建一个新的数组 ，其中所有元素都通过提供的函数实现的测试。
+        const evenNumbers = numbers.filter(num => num % 2 === 0);
+        console.log(evenNumbers); // 输出: [2, 4]
+        console.log(numbers);     // 输出: [1, 2, 3, 4, 5] (未改变)
+
+        // 18. reduce对数组中的每个元素执行一个 reducer 函数（升序执行），将其结果汇总为单个返回值
+        const sum = numbers.reduce((accumulator, currentValue) => accumulator + currentValue, 0);
+        console.log(sum); // 输出: 10
+        console.log(numbers); // 输出: [1, 2, 3, 4] (未改变)
+
+        // 19. some 测试数组中是否有至少一个元素通过提供的函数实现的测试。
+        const hasEven = numbers.some(num => num % 2 === 0);
+        console.log(hasEven); // 输出: true
+
+        // 20. every 测试数组中的所有元素是否都通过提供的函数实现的测试。
+        const allPositive = numbers.every(num => num > 0);
+        console.log(allPositive); // 输出: true
+
+        // 21. join 将数组的所有元素连接成一个字符串。
+        const joinedString = fruits.join(', ');
+        console.log(joinedString); // 输出: 'apple, banana, cherry'
+        console.log(fruits);       // 输出: ['apple', 'banana', 'cherry'] (未改变)
+
+        // 22. keys 返回一个新的数组迭代器对象，该对象包含数组中每个索引的键。
+        const keysIterator = fruits.keys();
+        for (const key of keysIterator) { console.log(key); }
+        // 输出: 0 1 2
+
+        // 23.values 返回一个新的数组迭代器对象，该对象包含数组中每个索引的值
+        const valuesIterator = fruits.values();
+        for (const value of valuesIterator) { console.log(value); }
+        // 输出:apple banana cherry
+
+        // 24.flat 用于将嵌套的数组“展平”成一个单一维度的数组。它可以递归地展开数组中的子数组，并返回一个新的数组。flat 方法不会修改原数组。
+        let nestedArray = [1, [2, 3], [4, 5]];
+        let flatArray = nestedArray.flat();
+        console.log(flatArray); // 输出: [1, 2, 3, 4, 5]
+
+        let veryDeeplyNestedArray = [1, [2, [3, [4, [5]]]]];
+        let fullyFlatArray = veryDeeplyNestedArray.flat(Infinity);
+        console.log(fullyFlatArray); // 输出: [1, 2, 3, 4, 5]
+
+
+        // 数组扁平化
+        // 第二种方法 string split map
+        let arr = [1, [2, [3, [4, 5]]]];
+        arr = arr.toString().split(',').map(item => +item)
+
+        //第三种 递归
+        function flatten(arr) {
+            let result = []
+            for (let i = 0; i < arr.length; i++) {
+                if (Array.isArray(arr[i])) {
+                    result = result.concat(flatten(arr[i]))
+                } else {
+                    result.push(arr[i])
+                }
+            }
+            return result
+        }
+
+        // 第四种 reduce
+        function flatten(arr) {
+            return arr.reduce((result, nowValue) => Array.isArray(nowValue) ? result.concat(flatten(nowValue)) : result.concat(nowValue), [])
+        }
+
+        //第五种 扩展运算符
+        function flatten(arr) {
+            const result = []
+            while (arr.length) {
+                const [first, ...rest] = arr
+                if (Array.isArray(first)) {
+                    arr = [...first, ...rest]
+                } else {
+                    result.push(first)
+                    arr = rest
+                }
+            }
+            return result
+        }
+
+
+        // 数组的去重
+        const array = [1, 2, 2, 3, 4, 4, 5];
+        // 1. set 
+        const uniqueArray1 = [...new Set(array)];
+        console.log(uniqueArray1); // 输出 [1, 2, 3, 4, 5]
+
+        // 2. fliter indexof
+        const uniqueArray2 = array.filter((value, index, setof) => {
+            return setof.indexOf(value) === index
+        })
+
+        // 3. reduce includes
+        const uniqueArray3 = array.reduce((acc, value) => {
+            if (!acc.includes(value)) {
+                acc.push(value)
+            }
+            return acc
+        }, [])
+
+        // 4. map
+        const map = new Map()
+        const uniqueArray4 = array.filter(value => !map.has(value) && map.set(value, 1))
+
+        // 5.for 
+        const uniqueArray5 = []
+        for (let i = 0; i < array.length; i++) {
+            if (!uniqueArray5.includes(array[i])) {
+                uniqueArray5.push(array[i])
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // Promise.all
+        function PromiseAll(promises) {
+            return new Promise((resolve, reject) => {
+                if (!Array.isArray(promises)) {
+                    throw new TypeError("promises must be an array")
+                }
+                let result = []
+                let count = 0
+                promises.forEach((promise, index) => {
+                    promise.then((res) => {
+                        result[index] = res
+                        count++
+                        count === promise.length && resolve(result)
+                    }).catch(error => {
+                        reject(error)
+                    })
+                })
+            })
+        }
+
+        let arr = [1, [2, [3, [4, 5]]]];
+
+        // 1. falt  infinity 深度扁平
+        const arr1 = arr.falt(infinity)
+
+        // 2. arr2 = arr.toString().split(',').map(item=>Number)
+        // 3. 递归
+        function flatten(arr) {
+            let result = []
+            for (let i = 0; i < arr.length; i++) {
+                if (Array.isArray(arr[i])) {
+                    result = result.concat(flatten(arr[i]))
+                } else {
+                    result.push(arr[i])
+                }
+            }
+            return result
+        }
+        // 4.reduce
+        function flatten(arr) {
+            arr.reduce((result, nowValue) => Array.isArray(nowValue) ? result.concat(flatten(nowValue)) : result.concat(nowValue), [])
+        }
+        //5 ...
+        function flatten(arr) {
+            let result = []
+            while (arr.length) {
+                let [str, ...res] = arr
+                if (Array.isArray(str)) {
+                    arr = [...str, ...res]
+                } else {
+                    result.push(str)
+                    arr = res
+                }
+            }
+            return result
+        }
+
+        // 数组的去重
+        const array = [1, 2, 2, 3, 4, 4, 5];
+
+        // 1. set
+        let array1 = [...new Set(array)]
+
+        // 2. fliter index of
+        let array2 = array.filter((value, index, off) => {
+            return off.indexOf(value) === index
+        })
+
+        // 3. includes reduce
+        let array3 = array.reduce((result, value) => {
+            if (!result.includes(value)) {
+                result.push(value)
+            }
+        }, [])
+
+        // 4. map 
+        let map = new Map()
+        let array4 = array.filter(value => !map.has(value) && map.set(value, 1))
+
+        // 5. for
+        let array5 = []
+        for (let i = 0; array.length; i++) {
+            if (!array5.includes(array[i])) {
+                array5.push(arrayp[i])
+            }
+        }
+
+
+        //手写一个浅拷贝
+        function shallowCopy(params) {
+            //基本类型直接返回
+            if (params === null || typeof params !== Object) return params
+            //跟胡params 类型判断他是一个数组还是对象
+            let newObject = Array.isArray(params) ? [] : {};
+            // 遍历params 并判断是params 的属性才拷贝
+            for (let key in params) {
+                if (params.hasOwnProperty(key)) {
+                    newObject[key] = params[key]
+                }
+            }
+            return newObject
+        }
+        
+        let params = { a: 1, b: { c: 1 } }
+        let newObj = shallowCopy(params)
+        // 拷贝对象中---基本类型老死不相往来，引用类型藕断丝连
+        params.a = 222
+        params.b.c = 666
+        console.log(params); // { a: 222, b: { c: 666 } }
+        console.log(newObj); // { a: 1, b: { c: 666 } }
+
+
+        //手写一个深拷贝
+        function deepClone(obj) {
+            //基本类型直接返回
+            if (typeof obj !== 'object' || obj === null) return obj
+            //区分数组和对象
+            let clone = Array.isArray(obj) ? [] : {};
+            for (let key in obj) {
+                if (obj.hasOwnProperty(obj)) {
+                    clone[key] = deepClone(obj[key])
+                }
+            }
+            return clone
+        }
+        // 测试用例
+        const original = {
+            a: 1,
+            b: { c: 2 },
+            d: [3, { e: 4 }]
+        };
+        const cloned = deepClone(original);
+
+        original.b.c = 20;  // 修改原对象
+        console.log(cloned.b.c); // 输出 2（未受影响，深拷贝成功）
+
+        original.d[1].e = 40; // 修改原数组中的对象
+        console.log(cloned.d[1].e); // 输出 4（未受影响）
+
+
+        //手写一个 class 继承
+
+        class BaseMenu {
+            constructor(title, icon) {
+                this.title = title;
+                this.icon = icon;
+            }
+            isDisabled() {
+                return false
+            }
+        }
+        class ButtonMenu extends BaseMenu {
+            constructor(title, icon) {
+                super(title, icon)
+            }
+            exec() {
+                console.log('hello')
+            }
+        }
+
+        //手写一个防抖
+
+        function debounce(fn, wait, immediate) {
+            let timer = null;
+            let isImmediateInvoked = false;
+            return function (...args) {
+                const context = this;
+                if (immediate && !isImmediateInvoked) {
+                    fn.apply(context, args)
+                    isImmediateInvoked = true;
+                    setTimeout(() => {
+                        isImmediateInvoked = false;
+                    }, wait)
+                }
+                if (timer) clearTimeout(timer)
+                timer = setTimeout(() => {
+                    if (!immediate) {
+                        fn.apply(this, arguments)
+                    }
+                    timer = null
+                }, wait)
+            }
+        }
+
+        //手写一个节流
+        function throttle(fn, wait, option = { leading: true, trailing: true }) {
+            let timer = null;
+            let lastCallTime = 0;
+            return function (...args) {
+                const context = this;
+                const now = Date.now();
+                const remaining = wait - (now - lastCallTime)
+                if (remaining <= 0 && option.leading !== false) {
+                    fn.apply(context, args);
+                    lastCallTime = now;
+                } else if (!timer && option.trailing !== false) {
+                    timer = setTimeout(() => {
+                        fn.apply(context, args);
+                        lastCallTime = options.leading === false ? 0 : Date.now();
+                        timer = null;
+                    }, remaining)
+                }
+            }
+        }
+
+        //手写一个call
+        Function.prototype.myCall = function(context,...args){
+            context = context || window;//处理context 为null的情况
+            const fn = Symbol();//唯一属性
+            context[fn] = this;//将函数设置为 context的方法
+            const result = context[fn](...args)//执行函数并传递参数
+            delete context[fn]
+            return result
+        }
+
+        //手写apply
+        Function.prototype.myApply = function(context,args){
+            context = context || window;
+            const fn = Symbol();
+            context[fn] = this;
+            const result = context[fn](...args || [])
+            delete context[fn]
+            return result;
+        }
+
+        // 手写一个bind
+        Function.prototype.myBind = function(context,...bindArgs){
+            const self = this;
+            const boundFn = function(...args){
+                //判断是否通过new 调用 this 是否为 boundfn 的实例
+                const isNew = this instanceof  boundFn;
+                return self.apply(
+                    isNew ? this : context,
+                    bindArgs.concat(args)
+                )
+            }
+            //维护原型关系 避免new 调用的时候丢失原型链
+            boundFn.prototype = Object.create(self.prototype)
+            return boundFn
+
+        }
+    </script>
+</body>
+
+</html>
